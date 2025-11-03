@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星际塔防 - Tower Defense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🚀 星际塔防</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">💰 金币:</span>
+                    <span id="money" class="stat-value">500</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">❤️ 生命:</span>
+                    <span id="lives" class="stat-value">20</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🌊 波次:</span>
+                    <span id="wave" class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">👾 敌人:</span>
+                    <span id="enemies" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas"></canvas>
+
+            <div class="tower-menu">
+                <h3>🏰 防御塔</h3>
+                <div class="tower-list">
+                    <div class="tower-card" data-type="basic">
+                        <div class="tower-icon">🔫</div>
+                        <div class="tower-name">基础炮塔</div>
+                        <div class="tower-cost">💰 100</div>
+                        <div class="tower-stats">伤害: 20 | 射程: 100</div>
+                    </div>
+                    <div class="tower-card" data-type="laser">
+                        <div class="tower-icon">⚡</div>
+                        <div class="tower-name">激光塔</div>
+                        <div class="tower-cost">💰 200</div>
+                        <div class="tower-stats">伤害: 15 | 射速快</div>
+                    </div>
+                    <div class="tower-card" data-type="missile">
+                        <div class="tower-icon">🚀</div>
+                        <div class="tower-name">导弹塔</div>
+                        <div class="tower-cost">💰 300</div>
+                        <div class="tower-stats">伤害: 50 | 范围攻击</div>
+                    </div>
+                    <div class="tower-card" data-type="freeze">
+                        <div class="tower-icon">❄️</div>
+                        <div class="tower-name">冰冻塔</div>
+                        <div class="tower-cost">💰 250</div>
+                        <div class="tower-stats">减速 50% | 持续3秒</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="startWave" class="btn btn-primary">🌊 开始波次</button>
+                    <button id="upgradeBtn" class="btn btn-upgrade" style="display:none;">⬆️ 升级 (💰 <span
+                            id="upgradeCost">0</span>)</button>
+                    <button id="sellBtn" class="btn btn-sell" style="display:none;">💸 出售 (💰 <span
+                            id="sellValue">0</span>)</button>
+                </div>
+
+                <div class="tower-info" id="towerInfo" style="display:none;">
+                    <h4>🏰 塔信息</h4>
+                    <div class="info-row">
+                        <span>等级:</span>
+                        <span id="infoLevel">1</span>
+                    </div>
+                    <div class="info-row">
+                        <span>击杀:</span>
+                        <span id="infoKills">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span>伤害:</span>
+                        <span id="infoDamage">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span>射程:</span>
+                        <span id="infoRange">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips">
+            💡 提示: 点击塔可以升级或出售 | 连续击杀可获得连击奖励 | 合理搭配不同类型的塔
+        </div>
+
+        <div id="gameOver" class="game-over" style="display:none;">
+            <div class="game-over-content">
+                <h2 id="gameOverTitle">游戏结束</h2>
+                <div class="final-stats">
+                    <p>🌊 波次: <span id="finalWave">0</span></p>
+                    <p>💰 总分: <span id="finalScore">0</span></p>
+                    <p>🏰 建造塔数: <span id="finalTowers">0</span></p>
+                    <p>🎯 最高连击: <span id="finalCombo">0</span></p>
+                </div>
+                <button id="restartBtn" class="btn btn-primary">🔄 重新开始</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
