@@ -4,7 +4,7 @@
 
 ## 🎮 在线试玩
 
-[点击这里开始游戏](https://你的用户名.github.io/tower-defense-game/)
+[点击这里开始游戏](https://KK8088.github.io/tower-defense-game/)
 
 ## ✨ 游戏特色
 
@@ -62,7 +62,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/你的用户名/tower-defense-game.git
+git clone https://github.com/KK8088/tower-defense-game.git
 
 # 进入目录
 cd tower-defense-game
